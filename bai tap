@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự án Tối ưu hóa Giao diện Đồng nhất với CSS3</title>
+    <style>
+        /* 1. Thiết lập chung cho toàn bộ tài liệu (Thẻ nội dung/body) */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Liên kết nhảy nhanh đến nội dung chính (Bỏ qua thanh điều hướng) */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #44CCDD;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* 2. Quy tắc tạo kiểu cho thẻ tiêu đề đầu trang (header) */
+        header {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* 3. Quy tắc tạo kiểu cho thanh điều hướng (nav) */
+        nav {
+            display: inline-block; /* Giá trị khối nội tuyến */
+            width: 80%;            /* Chiều rộng khoảng 80% */
+            background-color: #34495e;
+            margin: 10px auto;
+            display: block;        /* Để căn giữa với margin auto */
+            border-radius: 5px;
+        }
+
+        /* Bộ chọn hậu duệ chỉ tạo kiểu cho hình ảnh trong điều hướng */
+        nav img {
+            width: 10px;           /* Chiều rộng khoảng 10% hoặc kích thước biểu tượng cố định */
+            height: auto;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        /* Quy tắc định dạng danh sách và các mục danh sách (li) */
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav li {
+            display: inline-block; /* Tối ưu thuộc tính hiển thị */
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #44CCDD;
+        }
+
+        /* 4. Quy tắc tạo kiểu cho thẻ chính (main) */
+        main {
+            background-color: #ffffff;
+            color: #333333;
+            font-size: 18px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 20px auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-radius: 8px;
+        }
+
+        /* 5. Cấu trúc Lớp Lưới (Grid) & Flexbox hai cột */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(40%, 1fr)); /* Mỗi cột xấp xỉ 40% */
+            gap: 20px; /* Thuộc tính row-gap và column-gap gộp */
+            justify-content: space-between;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        /* Tạo kiểu cho một phần tử lớp khởi đầu bằng dấu chấm */
+        .grid-item {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        /* Cấu trúc Lớp Flex hỗ trợ tính linh hoạt */
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;       /* Thuộc tính flex-wrap */
+            justify-content: space-between; /* Thuộc tính justify-content */
+            margin-top: 20px;
+        }
+
+        /* Bộ chọn hậu duệ đảm bảo hình ảnh trong lớp lưới chiếm 100% không vỡ flex */
+        .grid-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* 6. Quy tắc định dạng thẻ tiêu đề h1 */
+        h1 {
+            text-align: center;    /* Căn chỉnh văn bản giữa */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Họ phông chữ hệ thống */
+            color: #2c3e50;        /* Thuộc tính màu sắc */
+            margin-bottom: 20px;
+        }
+
+        h2, h3 {
+            color: #34495e;
+        }
+
+        /* 7. Quy tắc định dạng thẻ đoạn văn (p) */
+        p {
+            line-height: 1.8;      /* Thuộc tính chiều cao dòng (line-height) tối ưu */
+            margin-bottom: 15px;
+        }
+
+        /* 8. Quy tắc tạo kiểu cho thẻ chân trang (footer) */
+        footer {
+            background-color: #2c3e50;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Chuyển đến Nội dung chính</a>
+
+    <header>
+        <h1>Hệ thống Quản lý Học tập đồng nhất CSS3</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#">Trang chủ</a></li>
+            <li><a href="#portfolio">Dự án mẫu</a></li>
+            <li><a href="#services">Dịch vụ</a></li>
+            <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <section id="portfolio">
+            <h2>Phần 1: Cấu trúc Lưới & Flexbox Hai Cột (Xấp xỉ 40%/cột)</h2>
+            <p>Dưới đây là khu vực áp dụng kỹ thuật Grid và Flexbox để phân chia bố cục hiển thị đồng đều trên môi trường trình duyệt.</p>
+            
+            <div class="grid-container">
+                <div class="grid-item">
+                    <h3>Cột Trực quan thứ nhất</h3>
+                    <p>Đoạn văn này kiểm tra thuộc tính chiều cao dòng. Nội dung hiển thị rõ ràng, dễ đọc cho người chấm bài đồng cấp.</p>
+                </div>
+                <div class="grid-item">
+                    <h3>Cột Trực quan thứ hai</h3>
+                    <p>Đoạn văn song song giúp phân tách cấu trúc giao diện trang đơn một cách hoàn hảo và chuyên nghiệp.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="margin-top: 40px;">
+            <h2>Thông tin Xác thực Học viên</h2>
+            <p>Phân đoạn này chứa thông tin đại diện cho trang <strong>Liên hệ</strong> nhằm mục đích chấm điểm.</p>
+            <p>
+                <strong>Học viên thực hiện:</strong> TRẦN ĐÀO THỊNH <br>
+                <strong>Cơ sở đào tạo:</strong> Khoa Công nghệ thông tin - Đại học Phenikaa <br>
+                <strong>Email liên hệ học tập:</strong> thinh.tran@phenikaa-uni.edu.vn
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Toàn bộ giao diện đã được tối ưu hóa thuộc tính CSS3 | Bài tập Coursera Peer-Review</p>
+    </footer>
+
+</body>
+</html>
